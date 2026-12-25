@@ -160,24 +160,38 @@ The Pipeline Trace is intended to improve transparency during development and de
 
 ---
 
-# 3. Dataset Preparation
+# 3. Dataset Preparation & Attribution
 
-The project uses mental-health counseling conversation data from:
+## 3.1 Fine-Tuning Dataset
 
-`Amod/mental_health_counseling_conversations`
+The conversational fine-tuning data for MindWell is derived from the gated Hugging Face dataset:
 
-The dataset preparation process involved cleaning, duplicate removal, response review, and context-disjoint splitting.
+- **Dataset:** [`Amod/mental_health_counseling_conversations`](https://huggingface.co/datasets/Amod/mental_health_counseling_conversations)
+- **Author / Maintainer:** Amod (Hugging Face)
+- **Access:** Obtained via official gated-repository access request approved by the dataset authors.
 
-The project progressed through multiple dataset versions.
+Full credit goes to **Amod** for curating and maintaining the original mental-health counseling conversations dataset. Out of respect for the dataset's gated access policy, the raw dataset files are **not** redistributed in this repository; researchers wishing to reproduce the pipeline should request access directly from the Hugging Face repository above.
 
-### Dataset development
+### Curation and Splitting
 
-| Stage | Description |
-|---|---|
-| Initial collection | Raw counseling conversation records |
-| V3 | Cleaned and reviewed conversation dataset |
-| V4 | Curated dataset for controlled training and evaluation |
-| V5 | Dataset used for QLoRA experimentation |
+The raw records were cleaned across iterations (V3 → V4 → V5) to remove missing values, exact duplicate pairs, off-topic mismatches, promotional signatures, and unsafe or overly directive claims.
+
+The final V4 dataset configuration used for the V5 QLoRA experiments was:
+
+| Split | Rows | Purpose |
+|---|---:|---|
+| Training | 810 | Fine-tuning |
+| Validation | 118 | Validation and checkpoint selection |
+| Test | 100 | Held-out evaluation |
+| **Total** | **1,028** | |
+
+Splits were grouped strictly by `Context` to prevent identical prompts from leaking across training, validation, and test sets.
+
+**Dataset limitation:** The curated dataset is relatively small and derived from online counseling Q&A pairs. It is suitable for studying conversational style steering, not for teaching clinical reasoning or replacing professional mental-health training.
+
+## 3.2 Retrieval Knowledge Base (RAG Only)
+
+Layer 2 (Selective Hybrid RAG) indexes public guidance from the **World Health Organization (WHO)** — specifically the *WHO mhGAP Intervention Guide* and *WHO mhGAP Guideline*. These documents are used strictly as read-only retrieval references at inference time and were never included in the fine-tuning splits.
 
 ### V4 dataset configuration
 
@@ -678,7 +692,13 @@ MindWell is therefore presented as a research prototype with documented strength
 **Project status: V5 research prototype — development and initial evaluation completed. Not approved for clinical deployment.**
 
 ---
+---
 
+## Acknowledgments & Credits
+
+- **Dataset:** Special thanks to **Amod** for creating and granting gated access to [`Amod/mental_health_counseling_conversations`](https://huggingface.co/datasets/Amod/mental_health_counseling_conversations) on Hugging Face, which made the V3–V5 fine-tuning and evaluation experiments possible.
+- **Clinical Reference Material:** **World Health Organization (WHO)** for publishing the open-access *mhGAP* mental-health guidelines used in the Layer 2 retrieval index.
+- **Base Model:** **Qwen Team** for releasing `Qwen/Qwen2.5-3B-Instruct`.
 ## Author and Project
 
 **Project:** MindWell — Safety-Aware Mental Health Support Research Prototype
