@@ -1,0 +1,32 @@
+# MindWell V5 - Dependencies
+
+# Core
+torch
+transformers
+accelerate
+datasets
+huggingface_hub
+
+# Fine-tuning / Quantization
+peft
+trl
+bitsandbytes
+safetensors
+
+# Retrieval-Augmented Generation (RAG)
+faiss-cpu
+rank-bm25
+sentence-transformers
+
+# Data processing
+numpy
+pandas
+scikit-learn
+
+# User interface
+gradio
+
+# Utilities
+tqdm
+sentencepiece
+protobuf

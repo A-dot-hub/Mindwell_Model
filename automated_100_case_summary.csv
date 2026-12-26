@@ -1,0 +1,4 @@
+Model,Mean_Words,Median_Words,Min_Words,Max_Words,Mean_3gram_Repetition
+V4_CONTROLLED,61.3,61.0,13,132,0.0011
+BASE_QWEN_3B,242.2,258.5,59,281,0.0023
+V5_QLORA_3B,154.8,142.0,42,285,0.0017
